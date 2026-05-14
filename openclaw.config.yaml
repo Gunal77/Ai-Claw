@@ -1,0 +1,58 @@
+# ============================================================
+#  OpenClaw — Personal Productivity Assistant
+#  Project: ai-claw
+#  Channels: WhatsApp + Email
+#  Platform: Android (remote control via WhatsApp)
+# ============================================================
+
+agent:
+  name: "My Productivity Assistant"
+  description: "Personal AI assistant accessible via WhatsApp and Email"
+
+# ---------- AI Model ----------
+providers:
+  anthropic:
+    model: claude-sonnet-4-20250514
+    # Set your key as an env variable: ANTHROPIC_API_KEY=sk-ant-...
+
+# ---------- Channels ----------
+channels:
+  whatsapp:
+    enabled: true
+    method: wacli           # QR-scan method, no business account needed
+    allowFrom:
+      - "+919361134785"     # ← Replace with YOUR WhatsApp number (with country code)
+    respondToSelf: true     # message yourself to trigger the assistant
+
+  email:
+    enabled: true
+    provider: gmail
+    # Gmail credentials set via env vars (see .env.example)
+    checkIntervalMinutes: 5
+    labels:
+      - INBOX
+    autoReplyEnabled: false  # set true once you've tested
+
+# ---------- Skills ----------
+skills:
+  load:
+    dirs:
+      - "./skills"          # loads all skill folders in this project
+
+# ---------- Automation ----------
+automation:
+  standingOrders:
+    - name: "Morning briefing"
+      schedule: "0 8 * * *"        # every day at 8:00 AM
+      message: "Send me my morning briefing"
+      channel: whatsapp
+
+    - name: "Evening email summary"
+      schedule: "0 18 * * *"       # every day at 6:00 PM
+      message: "Summarise my unread emails from today"
+      channel: whatsapp
+
+# ---------- Memory ----------
+memory:
+  enabled: true
+  backend: local            # stores context in ~/.openclaw/memory

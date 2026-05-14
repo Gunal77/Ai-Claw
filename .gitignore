@@ -1,0 +1,12 @@
+# Git ignore for ai-claw project
+
+# Environment / secrets
+.env
+*.env.local
+
+# OpenClaw local data
+.openclaw/
+*.log
+
+# Node
+node_modules/

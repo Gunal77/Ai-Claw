@@ -1,0 +1,40 @@
+name: ai_claw_assistant
+description: Personal AI productivity assistant with voice + OpenClaw integration
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 7.x: Android uses embedding v2 only (6.x hits Unresolved reference: Registrar on current Flutter)
+  speech_to_text: ^7.3.0
+
+  # Text-to-speech
+  flutter_tts: ^3.8.5
+
+  # HTTP calls to OpenClaw gateway
+  http: ^1.2.1
+
+  # WebSocket
+  web_socket_channel: ^3.0.3
+
+  # Local storage
+  shared_preferences: ^2.2.3
+
+  # Permissions
+  permission_handler: ^11.3.1
+
+  # Icons
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

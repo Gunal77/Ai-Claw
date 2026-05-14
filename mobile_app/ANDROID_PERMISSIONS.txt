@@ -1,0 +1,19 @@
+# Android permissions needed — add these to your AndroidManifest.xml
+# Flutter creates this file automatically when you run: flutter create .
+# After running that command, merge in the permissions below.
+
+PERMISSIONS TO ADD inside <manifest>:
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+ATTRIBUTE TO ADD on <application>:
+  android:usesCleartextTraffic="true"
+  (needed to reach your local PC gateway over HTTP)
+
+QUERIES block to add (for speech recognition):
+  <queries>
+    <intent>
+      <action android:name="android.speech.RecognitionService" />
+    </intent>
+  </queries>
